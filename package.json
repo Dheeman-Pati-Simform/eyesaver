@@ -5,9 +5,10 @@
   "description": "EyeSaver — Chrome extension that fires periodic eye-exercise reminders.",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "node --max-old-space-size=4096 ./node_modules/vue-tsc/bin/vue-tsc.js --noEmit",
+    "build": "npm run typecheck && vite build",
     "dev:pwa": "vite --config vite.config.pwa.ts",
-    "build:pwa": "vue-tsc --noEmit && vite build --config vite.config.pwa.ts",
+    "build:pwa": "npm run typecheck && vite build --config vite.config.pwa.ts",
     "preview:pwa": "vite preview --config vite.config.pwa.ts",
     "test": "vitest run",
     "test:watch": "vitest"
