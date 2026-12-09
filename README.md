@@ -19,6 +19,16 @@ Load the `dist/` folder as an unpacked extension in Chrome:
 2. Enable "Developer mode"
 3. Click "Load unpacked" → select the `dist/` folder
 
+### Troubleshooting
+
+- **Build runs out of memory** (`JavaScript heap out of memory` during the type-check): `npm run build` already raises Node's heap to 4 GB for `vue-tsc`. If it still fails, free some RAM or raise `--max-old-space-size` in the `typecheck` script in `package.json`.
+- **Extension does not start or misbehaves:**
+  - Open `chrome://extensions` and click **Errors** on the EyeSaver card.
+  - Click the **service worker** link on the card to open its DevTools console (background errors, alarms, notifications).
+  - Right-click the popup → **Inspect** to see popup errors.
+- Load the built `dist/` folder, not the repository root or `src/` (their manifest points at `.ts` sources that Chrome cannot run).
+- After each rebuild, click **Reload** on the extension card in `chrome://extensions`.
+
 ## PWA (Progressive Web App)
 
 ### Development
